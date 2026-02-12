@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentine Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #E6E0F8;
+    font-family: 'Pacifico', cursive;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating hearts animation */
+  .floating-heart {
+    position: absolute;
+    font-size: 30px;
+    animation: float 5s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-50px) translateX(50px) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 25px;
+    padding: 70px 60px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.3s;
+    width: 400px;
+    display: none; /* hidden by default */
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card.active {
+    display: block;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .prompt {
+    font-size: 24px;
+    color: #A077F8;
+    margin-top: 20px;
+  }
+
+  .messageText {
+    font-size: 28px;
+    color: #000000;
+    margin-top: 20px;
+    animation: popIn 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .images {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeInImages 1s forwards;
+  }
+
+  @keyframes fadeInImages {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .images img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .heart {
+    font-size: 50px;
+    margin-bottom: 20px;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+
+  /* Sticker styling and subtle rotation animation */
+  .sticker {
+    width: 60px;
+    margin: 5px;
+    display: inline-block;
+    animation: rotateSticker 4s linear infinite alternate;
+  }
+
+  @keyframes rotateSticker {
+    0% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+    100% { transform: rotate(-10deg); }
+  }
+
+  .stickers-container {
+    margin-top: 20px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Floating hearts container -->
+<div id="heartsContainer"></div>
+
+<!-- Page 1 -->
+<div class="card active" id="page1" onclick="nextPage(1)">
+  <div class="heart">❤️</div>
+  <div class="prompt">Happy Valentine’s JA! Click Me</div>
+  <div class="stickers-container">
+    <img src="https://png.pngtree.com/png-clipart/20230213/original/pngtree-a-jar-of-love-valentines-day-sticker-png-image_8953836.png" class="sticker" alt="Sticker1">
+    <img src="https://png.pngtree.com/png-vector/20240924/ourmid/pngtree-love-unlocked-happy-valentine-s-day-envelope-png-image_13901398.png" class="sticker" alt="Sticker2">
+    <img src="https://png.pngtree.com/png-clipart/20231005/original/pngtree-red-balloon-png-file-png-image_13124283.png" class="sticker" alt="Sticker3">
+    <img src="https://png.pngtree.com/png-vector/20240305/ourmid/pngtree-teddy-bear-with-red-heart-png-image_11894506.png" class="sticker" alt="Sticker4">
+    <img src="https://png.pngtree.com/png-vector/20250913/ourmid/pngtree-red-lipstick-kiss-print-png-image_17390664.webp" class="sticker" alt="Sticker5">
+  </div>
+</div>
+
+<!-- Page 2 -->
+<div class="card" id="page2" onclick="nextPage(2)">
+  <div class="heart">💌</div>
+  <div class="messageText">
+    Happy Valentine’s Day, Ja!
+Tanggapin mo itong munting e-card bilang simpleng paraan para maiparamdam ko ang pagmamahal ko sa’yo. Thank you for always being there mas gumagaan ang buhay dahil andiyan ka.
+Please take good care of yourself palagi.
+I love you, Ja!  
+  </div>
+  <div class="prompt">Click Me to See Our Memories!</div>
+  <div class="stickers-container">
+    <img src="https://png.pngtree.com/png-vector/20230912/ourlarge/pngtree-sticker-of-a-glass-pink-jar-with-hearts-holiday-love-valentine-png-image_10026202.png" class="sticker" alt="Sticker1">
+    <img src="https://png.pngtree.com/png-clipart/20231005/original/pngtree-red-balloon-png-file-png-image_13124283.png" class="sticker" alt="Sticker2">
+    <img src="https://png.pngtree.com/png-vector/20250913/ourmid/pngtree-red-lipstick-kiss-print-png-image_17390664.webp" class="sticker" alt="Sticker3">
+    <img src="https://png.pngtree.com/png-vector/20240305/ourmid/pngtree-teddy-bear-with-red-heart-png-image_11894506.png" class="sticker" alt="Sticker4">
+    <img src="https://png.pngtree.com/png-clipart/20211024/original/pngtree-happy-valentine-day-sticker-png-image_6861586.png" class="sticker" alt="Sticker5">
+  </div>
+</div>
+
+<!-- Page 3 -->
+<div class="card" id="page3">
+  <div class="heart">📸</div>
+  <div class="messageText">Our Moments Together *Next time Pic tayo marami para marami na ako malagay ^_^* </div>
+  <div class="images">
+    <img src="https://skilled-harlequin-iomyfknvmq.edgeone.app/39cfe531-94ea-4fe3-b5b2-20a9b358e2a0.jpg" alt="Us" />
+    <img src="https://spotty-peach-o6p7qlf7du.edgeone.app/27e26bec-6eac-407f-b5a5-09883d7b7629.jpg" alt="Us" />
+    <img src="https://involved-violet-afamvwbw01.edgeone.app/1770869178251-d87ed802-3e23-47ba-85b4-dc51481bdb93.jpg" alt="Us" />
+  </div>
+  <div class="stickers-container">
+    <img src="https://png.pngtree.com/png-clipart/20231005/original/pngtree-red-balloon-png-file-png-image_13124283.png" class="sticker" alt="Sticker1">
+    <img src="https://png.pngtree.com/png-clipart/20230213/original/pngtree-a-jar-of-love-valentines-day-sticker-png-image_8953836.png" class="sticker" alt="Sticker2">
+    <img src="https://png.pngtree.com/png-vector/20260124/ourmid/pngtree-floral-heart-shape-with-happy-valentine-day-text-and-decorative-patterns-png-image_18587237.webp" class="sticker" alt="Sticker3">
+    <img src="https://png.pngtree.com/png-clipart/20210309/original/pngtree-round-frame-of-colorful-valentine-flowers-png-image_5826975.jpg" class="sticker" alt="Sticker4">
+    <img src="https://png.pngtree.com/png-clipart/20250208/original/pngtree-valentines-day-gift-flower-png-image_20394693.png" class="sticker" alt="Sticker5">
+  </div>
+  <button id="replayBtn" onclick="replayCard()" style="margin-top: 20px; padding: 10px 20px; font-size: 16px; border-radius: 10px; cursor: pointer; background-color: #A077F8; color: white; border: none;">
+  Replay
+</button>
+</div>
+
+<script>
+  let heartsContainer = document.getElementById('heartsContainer');
+  function replayCard() {
+  document.getElementById('page3').classList.remove('active');
+  document.getElementById('page1').classList.add('active');
+}
+
+  // Floating hearts in background
+  function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = 20 + Math.random() * 20 + 'px';
+    heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+    heart.textContent = '❤️';
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createFloatingHeart, 500);
+
+  // Page navigation
+  function nextPage(currentPage) {
+    document.getElementById(`page${currentPage}`).classList.remove('active');
+    document.getElementById(`page${currentPage + 1}`).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
